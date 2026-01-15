@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/files/">
+    <File Path="Directory.Packages.props" />
+    <File Path="files/StockViewer.xlsx" />
+  </Folder>
+  <Project Path="StockViewer.Data/StockViewer.Data.csproj" />
+  <Project Path="StockViewer.TestClient/StockViewer.TestClient.csproj" />
+  <Project Path="StockViewer.UnitTest/StockViewer.UnitTest.csproj" />
+  <Project Path="StockViewer/StockViewer.csproj" />
+</Solution>
