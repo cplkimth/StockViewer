@@ -1,1 +1,1 @@
-1
+- CPM 적용은 Central Package Managemnet를 적용하라는 의미임

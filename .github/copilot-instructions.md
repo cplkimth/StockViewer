@@ -1,6 +1,9 @@
-﻿1# 공통지침
+﻿# 공통지침
 - 지시문이 영어일지라도 응답은 한국어로 합니다.
 - 응답 후에는 비주얼 스튜디오의 '변경 사항 적용' 워크플로우를 트리거합니다.
+
+# 파일 인코딩
+- 모든 파일은 UTF-8 인코딩을 사용합니다.
 
 # GitHub Copilot Instructions for .NET Unit Testing
 
@@ -22,7 +25,7 @@
 - For asynchronous methods, always use `public async Task` and `await`.
 - When asserting collections, use FluentAssertions' collection-specific methods like `.Should().HaveCount()`, `.Should().ContainSingle()`, or `.Should().BeEquivalentTo()`.
 
-## 4. Code Example (The Gold Standard)
+## 4. Unit Test Code Example (for classes which does not derived from EntityDao<T>)
 ```csharp
 #region
 using Kope.Data.Models;
@@ -60,3 +63,27 @@ public class InvoiceMakerTest
         }
     }
 }
+```
+
+## 5. Unit Test Code Example (for classes which derived from EntityDao<T>)
+```csharp
+using Kope.Data.Utilities;
+
+namespace Kope.UnitTest;
+
+[TestClass]
+public class ConsultDaoTests
+{
+    [TestMethod]
+    public void SearchForMyCase_()
+    {
+        // Arrange
+        
+        // Act
+        var list = Dao.Consult.SearchForMyCase(2);
+
+        // Assert
+        list.ShouldContain(c => c.ConsultId == 7);
+    }
+}
+```
